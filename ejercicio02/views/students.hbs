@@ -1,0 +1,35 @@
+<html>
+<head>
+  <title>Estudiantes</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 50%;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+    .aprobado {
+      background-color: #c8e6c9; /* Verde suave */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Estudiantes</h1>
+  <table>
+    <tr>
+      <th>Nombre</th>
+      <th>Nota</th>
+    </tr>
+    {{#each students}}
+      <tr class="{{#if (gt this.grade 15)}}aprobado{{/if}}">
+        <td>{{this.name}}</td>
+        <td>{{this.grade}}</td>
+      </tr>
+    {{/each}}
+  </table>
+</body>
+</html>
